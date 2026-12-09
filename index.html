@@ -1079,6 +1079,7 @@ let th = false; try { th = localStorage.getItem(KEY + 'th') === '1'; } catch (e)
 document.documentElement.classList.toggle('night', th); $('mNight').classList.toggle('on', th); $('mDay').classList.toggle('on', !th);
 drawLic();
 render();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js'); } catch (e) {}
 }
 </script>
